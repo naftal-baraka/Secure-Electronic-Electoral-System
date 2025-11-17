@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Public Ledger</h2>
+  <div class="audit {{ 'ok' if audit_ok else 'bad' }}">{{ audit_message }}</div>
+  <div class="blocks">
+    {% for b in blocks %}
+      <div class="block">
+        <div><strong>Block #{{ b['idx'] }}</strong></div>
+        <div class="small">timestamp: {{ b['timestamp'] }}</div>
+        <div class="small">prevHash: <code>{{ b['prev_hash'][:28] }}...</code></div>
+        <div class="small">hash: <code>{{ b['hash'] }}</code></div>
+        <div class="small">transactions:<pre>{{ b['transactions'] }}</pre></div>
+      </div>
+    {% endfor %}
+  </div>
+  <a class="button" href="{{ url_for('export_ledger') }}">Export Ledger (JSON)</a>
+</section>
+{% endblock %}

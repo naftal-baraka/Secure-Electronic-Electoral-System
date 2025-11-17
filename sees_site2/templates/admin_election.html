@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  /* Hide only the navigation buttons in the header */
+  .site-header .nav {
+    display: none;
+  }
+  
+  /* Optional: Adjust the header layout to look better without nav */
+  .header-inner {
+    justify-content: flex-start;
+  }
+</style>
+    {% include "_admin_nav.html" %}
+    <h2>Election Control</h2>
+    <form method="POST">
+        <button type="submit" class="button">
+            {{ "Stop Election" if is_open else "Start Election" }}
+        </button>
+    </form>
+{% endblock %}

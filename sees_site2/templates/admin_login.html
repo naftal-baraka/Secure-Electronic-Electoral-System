@@ -1,0 +1,29 @@
+
+{% extends "base.html" %}
+{% block content %}
+<style>
+  /* Hide all navigation buttons except Home on login page */
+  .site-header .nav a {
+    display: none;
+  }
+  
+  /* Show only the Home button */
+  .site-header .nav a[href="/"],
+  .site-header .nav a[href="{{ url_for('home') }}"] {
+    display: inline-block !important;
+  }
+  
+  /* Hide the divider */
+  .site-header .nav .divider {
+    display: none;
+  }
+</style>
+<section class="card">
+  <h2>Admin Login</h2>
+  <form method="post" class="form">
+    <label>Username<input name="username" required></label>
+    <label>Password<input type="password" name="password" required></label>
+    <button class="button" type="submit">Login</button>
+  </form>
+</section>
+{% endblock %}

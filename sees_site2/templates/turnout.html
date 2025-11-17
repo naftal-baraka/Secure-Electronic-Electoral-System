@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+    <style>
+  /* Hide only the navigation buttons in the header */
+  .site-header .nav {
+    display: none;
+  }
+  
+  /* Optional: Adjust the header layout to look better without nav */
+  .header-inner {
+    justify-content: flex-start;
+  }
+   body, h2, p, strong {
+    color: white;
+  }
+</style>
+    {% include "_admin_nav.html" %}
+    <h2>Voter Turnout</h2>
+    <p><strong>Registered:</strong> {{ registered }}</p>
+    <p><strong>Voted:</strong> {{ voted }}</p>
+    <p><strong>Not Voted:</strong> {{ not_voted }}</p>
+    <p><strong>Turnout:</strong> {{ turnout }}%</p>
+{% endblock %}

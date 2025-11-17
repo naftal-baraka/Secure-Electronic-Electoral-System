@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Voter Login</h2>
+
+  <!-- Step 1: Send OTP -->
+  <form method="post" action="{{ url_for('send_otp') }}" class="form">
+    <label>National ID
+      <input name="national_id" required>
+    </label>
+    <button class="button" type="submit">Send OTP</button>
+  </form>
+
+  <!-- Step 2: Enter OTP and Password -->
+  <form method="post" action="{{ url_for('do_login') }}" class="form">
+    <label>National ID
+      <input name="national_id" required>
+    </label>
+    <label>Enter OTP
+      <input name="otp" required placeholder="6-digit code">
+    </label>
+    <label>Password
+      <input type="password" name="password" required placeholder="Enter your password">
+    </label>
+    <button class="button" type="submit">Login</button>
+  </form>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul class="messages">
+      {% for category, msg in messages %}
+        <li class="{{ category }}">{{ msg }}</li>
+      {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <p class="muted">An OTP will be sent to the email associated with your National ID. You must also enter your password to log in.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEES - Home</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("static/pics/pic5.jpg") no-repeat center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    /* Main Container */
+    .home-container {
+      background: rgba(200, 245, 255, 0.7);
+      backdrop-filter: blur(3px);
+      border: 1px solid rgba(180, 200, 255, 0.5);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 6px 12px rgba(0, 50, 100, 0.2);
+      text-align: center;
+      width: 400px;
+      animation: fadeIn 0.8s ease-in-out;
+      transition: transform 0.3s;
+    }
+
+    .home-container:hover {
+      transform: scale(1.02);
+    }
+
+    /* Logo */
+    .logo {
+      width: 120px;
+      margin-bottom: 2px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #003d80;
+    }
+
+    /* Button Styles */
+    .button-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .home-btn {
+      padding: 12px;
+      background: linear-gradient(to right, #007bff, #0056b3);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .home-btn:hover {
+      background: linear-gradient(to right, #0056b3, #003d80);
+      transform: scale(1.05);
+    }
+
+    /* Fade-in Animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="home-container">
+    <img src="static/pics/logo.jpg" alt="SEES Logo" class="logo">
+    <h2>Welcome to SEES</h2>
+    <h3>Secure Electronic Electral System </h3>
+    <p>Select your role to continue:</p>
+
+    <div class="button-container">
+      <button class="home-btn" onclick="window.location.href='/login'">Voter</button>
+      <button class="home-btn" onclick="window.location.href='/admin/login'">Administrator</button>
+      <button class="home-btn" onclick="window.location.href='/auditor/login'">Auditor</button>
+    </div>
+  </div>
+
+</body>
+</html>

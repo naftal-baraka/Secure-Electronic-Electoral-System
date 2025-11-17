@@ -1,0 +1,70 @@
+{% extends "base_admin.html" %}
+{% block content %}
+<section class="card">
+  <h2>Administrator Dashboard</h2>
+  <p class="muted">Welcome, {{ admin.username }}</p>
+
+  <div class="button-grid">
+    <!-- Election Control -->
+    <button onclick="window.location.href='{{ url_for('admin_election') }}'" class="button">
+      Start / Stop Election
+    </button>
+
+    <!-- Voter Management -->
+    <button onclick="window.location.href='{{ url_for('admin_voter_approvals') }}'" class="button">
+      Approve / Reject Voter Registrations
+    </button>
+    <button onclick="window.location.href='{{ url_for('admin_voter_block') }}'" class="button">
+      Block / Unblock Voters
+    </button>
+
+    <!-- Results & Reports -->
+    <button onclick="window.location.href='{{ url_for('admin_results') }}'" class="button">
+      Results Dashboard (Charts)
+    </button>
+    <button onclick="window.location.href='{{ url_for('admin_turnout') }}'" class="button">
+      Voter Turnout Report
+    </button>
+    <button onclick="window.location.href='{{ url_for('admin_export') }}'" class="button">
+      Export Results (CSV)
+    </button>
+
+    <!-- System Audit -->
+    <button onclick="window.location.href='{{ url_for('admin_ledger') }}'" class="button">
+      View Blockchain Ledger
+    </button>
+    <button onclick="window.location.href='{{ url_for('admin_activity') }}'" class="button">
+      Check Voter Activity
+    </button>
+
+    <!-- Keep existing tally -->
+    <button onclick="window.location.href='{{ url_for('admin_tally') }}'" class="button">
+      Vote Tally
+    </button>
+  </div>
+</section>
+
+<style>
+  .button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  .button {
+    padding: 12px;
+    background: linear-gradient(to right, #007bff, #0056b3);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .button:hover {
+    background: linear-gradient(to right, #0056b3, #003d80);
+    transform: scale(1.05);
+  }
+</style>
+{% endblock %}

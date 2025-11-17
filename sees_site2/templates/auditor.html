@@ -1,0 +1,857 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .site-header .nav {
+    display: none;
+  }
+  
+  .header-inner {
+    justify-content: flex-start;
+  }
+
+  .auditor-dashboard {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .auditor-nav {
+    background: #1e1e3f;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    border: 1px solid #3a3a6a;
+  }
+
+  .nav-btn {
+    padding: 10px 20px;
+    background: #2a2a5a;
+    color: #FFFFFF;
+    border: 1px solid #010415;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .nav-btn:hover {
+    background: #007BFF;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .nav-btn.active {
+    background: #00ffcc;
+    color: #0b0b2a;
+    border-color: #00ffcc;
+  }
+
+  .dashboard-section {
+    display: none;
+    background: #1e1e3f;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #3a3a6a;
+  }
+
+  .dashboard-section.active {
+    display: block;
+  }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .audit-card {
+    background: #FEFFED;
+    border-radius: 8px;
+    padding: 20px;
+    border-left: 4px solid #007BFF;
+    transition: all 0.3s ease;
+  }
+
+  .audit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.3s ease;
+    font-size: 14px;
+  }
+
+  .btn-primary {
+    background: #007BFF;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: #0056b3;
+  }
+
+  .btn-success {
+    background: #00ffcc;
+    color: #0b0b2a;
+    font-weight: bold;
+  }
+
+  .btn-success:hover {
+    background: #00ccaa;
+  }
+
+  .btn-warning {
+    background: #ffaa00;
+    color: #0b0b2a;
+  }
+
+  .btn-warning:hover {
+    background: #cc8800;
+  }
+
+  .audit-status {
+    padding: 12px;
+    border-radius: 4px;
+    margin: 15px 0;
+    text-align: center;
+    font-weight: bold;
+    border: 1px solid;
+  }
+
+  .audit-ok {
+    background: rgba(0, 255, 204, 0.2);
+    color: #00ffcc;
+    border-color: #00ffcc;
+  }
+
+  .audit-bad {
+    background: rgba(255, 68, 68, 0.2);
+    color: #ff4444;
+    border-color: #ff4444;
+  }
+
+  .block-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+  }
+
+  .block-card {
+  background: #FEFFED;
+  padding: 15px;
+  border-radius: 6px;
+  border: 1px solid #3a3a6a;
+  color: #000000; 
+}
+
+  .stat-card {
+    background: #FEFFED;
+    padding: 20px;
+    border-radius: 6px;
+    text-align: center;
+    border: 1px solid #3a3a6a;
+    color: #0b0b2a;
+}
+
+.stat-number {
+    font-size: 2.5em;
+    color: #007BFF;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.stat-card div:last-child {
+    color: #0b0b2a;
+    font-weight: bold;
+}
+
+  .search-box {
+    background: #1e1e3f;
+    border: 1px solid #3a3a6a;
+    color: white;
+    padding: 10px;
+    border-radius: 4px;
+    width: 300px;
+  }
+
+  .audit-log {
+    max-height: 400px;
+    overflow-y: auto;
+    background: #242446;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #3a3a6a;
+  }
+
+  .log-entry {
+    padding: 8px;
+    border-bottom: 1px solid #3a3a6a;
+    font-family: monospace;
+    font-size: 12px;
+  }
+
+  .timestamp {
+    color: #00ffcc;
+  }
+
+  .log-info { color: #ffffff; }
+  .log-success { color: #00ffcc; }
+  .log-warning { color: #ffaa00; }
+  .log-error { color: #ff4444; }
+
+  .check-result {
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 4px;
+    border-left: 4px solid;
+  }
+  
+  .check-pass { border-color: #00ffcc; background: rgba(0, 255, 204, 0.1); }
+  .check-warning { border-color: #ffaa00; background: rgba(255, 170, 0, 0.1); }
+  .check-fail { border-color: #ff4444; background: rgba(255, 68, 68, 0.1); }
+
+  .loading {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+.voter-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+}
+
+.voter-table th {
+  background: #1e1e3f;
+  color: #00ffcc;
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #3a3a6a;
+}
+
+.voter-table td {
+  padding: 8px;
+  border: 1px solid #3a3a6a;
+  color: white;
+}
+
+.voter-table tr {
+  background: #FEFFED;
+}
+
+.voter-table tr:hover {
+  background: #f0f1d8;
+}
+
+.voter-table td {
+  padding: 8px;
+  border: 1px solid #3a3a6a;
+  color: #000000; /* Changed from white to black */
+}
+
+.hash-cell {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hash-cell:hover {
+  background: #3a3a6a;
+}
+</style>
+
+<div class="auditor-dashboard">
+  <!-- Auditor Navigation -->
+  <nav class="auditor-nav">
+    <button class="nav-btn active" onclick="showSection('overview')">📊 Overview</button>
+    <button class="nav-btn" onclick="showSection('integrity')">🔗 Blockchain Integrity</button>
+    <button class="nav-btn" onclick="showSection('verification')">✅ Vote Verification</button>
+    <button class="nav-btn" onclick="showSection('ledger')">📋 Ledger Inspection</button>
+    <button class="nav-btn" onclick="showSection('export')">📤 Data Export</button>
+    <button class="nav-btn" onclick="showSection('security')">🔒 Security Audit</button>
+    <button class="nav-btn" onclick="showSection('compliance')">⚖️ Compliance</button>
+    <a class="nav-btn" href="{{ url_for('auditor_logout') }}">🚪 Logout</a>
+  </nav>
+
+  <!-- Overview Section -->
+  <section id="overview" class="dashboard-section active">
+    <h2>🔍 Auditor Dashboard Overview</h2>
+    
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <div class="stat-number">{{ total_blocks }}</div>
+        <div>Total Blocks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ total_transactions }}</div>
+        <div>Vote Transactions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ registered_voters }}</div>
+        <div>Registered Voters</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{{ votes_cast }}</div>
+        <div>Votes Cast</div>
+      </div>
+    </div>
+
+    <div class="audit-status {{ 'audit-ok' if audit_ok else 'audit-bad' }}">
+      {{ audit_message }}
+    </div>
+  </section>
+
+  <!-- Blockchain Integrity Section -->
+  <section id="integrity" class="dashboard-section">
+    <h2>🔗 Blockchain Integrity Audit</h2>
+    
+    <div class="dashboard-grid">
+      <div class="audit-card">
+        <h4>🔍 Chain Integrity Check</h4>
+        <p>Verify the integrity of the entire blockchain and detect any tampering attempts.</p>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="runIntegrityCheck()" id="integrityBtn">Run Integrity Check</button>
+        </div>
+        <div id="integrityResult"></div>
+      </div>
+    </div>
+
+    <div class="audit-log" id="integrity-log">
+      <div class="log-entry">
+        <span class="timestamp">[{{ current_time }}]</span>
+        <span class="log-info">Integrity audit module ready</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vote Verification Section -->
+<section id="verification" class="dashboard-section">
+  <h2>✅ Vote Verification & Validation</h2>
+  
+  <div class="dashboard-grid">
+    <div class="audit-card">
+      <h4>🔎 Individual Vote Verification</h4>
+      <p>Verify individual vote commitments and ensure all votes are properly recorded.</p>
+      
+      <!-- Voter List for Easy Copying -->
+      <div style="margin-bottom: 20px;">
+        <h5>📋 Voter List with Vote Hashes</h5>
+        <div style="max-height: 300px; overflow-y: auto; background: #2a2a5a; padding: 15px; border-radius: 6px; border: 1px solid #3a3a6a;">
+          <table style="width: 100%; color: white; font-size: 12px;">
+            <thead>
+              <tr style="background: #1e1e3f;">
+                <th style="padding: 8px; text-align: left;">Voter Name</th>
+                <th style="padding: 8px; text-align: left;">Pseudonym</th>
+                <th style="padding: 8px; text-align: left;">Vote Hash</th>
+                <th style="padding: 8px; text-align: left;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="voterList">
+              <!-- Voter list will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <div class="btn-group">
+        <input type="text" id="voteHashInput" placeholder="Enter vote commitment hash" class="search-box">
+        <button class="btn btn-primary" onclick="verifySingleVote()" id="verifyVoteBtn">Verify Vote</button>
+      </div>
+      <div id="voteVerificationResult"></div>
+    </div>
+
+    <div class="audit-card">
+      <h4>📦 Batch Verification</h4>
+      <p>Verify multiple votes in batch for efficiency.</p>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="runBatchVerification()" id="batchVerifyBtn">Batch Verify All Votes</button>
+        <button class="btn btn-success" onclick="loadVoterList()" id="refreshVotersBtn">Refresh Voter List</button>
+      </div>
+      <div id="batchVerificationResult"></div>
+    </div>
+  </div>
+</section>
+
+  <!-- Ledger Inspection Section -->
+  <section id="ledger" class="dashboard-section">
+    <h2>📋 Blockchain Ledger Inspection</h2>
+    
+    <div class="block-grid">
+      {% for b in blocks %}
+      <div class="block-card">
+        <div><strong>Block #{{ b['idx'] }}</strong></div>
+        <div class="small">Timestamp: {{ b.get('timestamp', 'N/A') }}</div>
+        <div class="small">Previous: <code>{{ b['prev_hash'][:16] }}...</code></div>
+        <div class="small">Current: <code>{{ b['hash'][:16] }}...</code></div>
+        <div class="small">Transactions: {{ b['transactions']|length if b['transactions'] is iterable and b['transactions'] is not string else 1 }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Data Export Section -->
+  <section id="export" class="dashboard-section">
+    <h2>📤 Data Export & Analysis</h2>
+    
+    <div class="dashboard-grid">
+      <div class="audit-card">
+        <h4>💾 Data Export</h4>
+        <p>Export comprehensive election data for external analysis.</p>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="exportData('full')">Export Full Ledger</button>
+          <button class="btn btn-success" onclick="exportData('statistics')">Export Statistics</button>
+          <button class="btn btn-warning" onclick="exportData('audit_report')">Export Audit Report</button>
+        </div>
+        <div id="exportResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security Audit Section -->
+  <section id="security" class="dashboard-section">
+    <h2>🔒 Security Audit & Monitoring</h2>
+    
+    <div class="dashboard-grid">
+      <div class="audit-card">
+        <h4>🛡️ Security Scan</h4>
+        <p>Perform comprehensive security checks and vulnerability assessment.</p>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="runSecurityScan()" id="securityScanBtn">Run Security Scan</button>
+        </div>
+        <div id="securityScanResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance Section -->
+  <section id="compliance" class="dashboard-section">
+    <h2>⚖️ Compliance Verification</h2>
+    
+    <div class="dashboard-grid">
+      <div class="audit-card">
+        <h4>📋 Regulatory Compliance</h4>
+        <p>Verify compliance with election policies and regulatory requirements.</p>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="runComplianceCheck()" id="complianceBtn">Run Compliance Check</button>
+        </div>
+        <div id="complianceResult"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- JavaScript for fully functional dashboard -->
+<script>
+// Section navigation
+function showSection(sectionId) {
+  document.querySelectorAll('.dashboard-section').forEach(section => {
+    section.classList.remove('active');
+  });
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  document.getElementById(sectionId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Integrity Check
+async function runIntegrityCheck() {
+  const btn = document.getElementById('integrityBtn');
+  const resultDiv = document.getElementById('integrityResult');
+  
+  btn.classList.add('loading');
+  btn.textContent = 'Checking...';
+  
+  try {
+    const response = await fetch('/api/audit/integrity-check', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'}
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      resultDiv.innerHTML = `<div class="check-result ${data.integrity_ok ? 'check-pass' : 'check-fail'}">
+        <strong>${data.integrity_ok ? '✅ PASS' : '❌ FAIL'}</strong>: ${data.message}
+        <br><small>Timestamp: ${new Date(data.timestamp).toLocaleString()}</small>
+      </div>`;
+      addLog(`Integrity check: ${data.message}`, data.integrity_ok ? 'success' : 'error');
+    }
+  } catch (error) {
+    resultDiv.innerHTML = `<div class="check-result check-fail">Error: ${error.message}</div>`;
+    addLog(`Integrity check failed: ${error.message}`, 'error');
+  } finally {
+    btn.classList.remove('loading');
+    btn.textContent = 'Run Integrity Check';
+  }
+}
+
+// Vote Verification
+async function verifySingleVote() {
+  const voteHash = document.getElementById('voteHashInput').value.trim();
+  const btn = document.getElementById('verifyVoteBtn');
+  const resultDiv = document.getElementById('voteVerificationResult');
+  
+  if (!voteHash) {
+    alert('Please enter a vote commitment hash');
+    return;
+  }
+  
+  btn.classList.add('loading');
+  btn.textContent = 'Verifying...';
+  
+  try {
+    const response = await fetch('/api/audit/verify-vote', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({vote_hash: voteHash})
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      resultDiv.innerHTML = `<div class="check-result ${data.vote_found ? 'check-pass' : 'check-fail'}">
+        <strong>${data.vote_found ? '✅ VOTE FOUND' : '❌ VOTE NOT FOUND'}</strong>: ${data.message}
+        ${data.block ? `<br><small>Block #${data.block.idx} | Hash: ${data.block.hash.slice(0,16)}...</small>` : ''}
+      </div>`;
+      addLog(`Vote verification: ${data.message}`, data.vote_found ? 'success' : 'error');
+    }
+  } catch (error) {
+    resultDiv.innerHTML = `<div class="check-result check-fail">Error: ${error.message}</div>`;
+    addLog(`Vote verification failed: ${error.message}`, 'error');
+  } finally {
+    btn.classList.remove('loading');
+    btn.textContent = 'Verify Vote';
+  }
+}
+
+// Batch Verification
+async function runBatchVerification() {
+  const btn = document.getElementById('batchVerifyBtn');
+  const resultDiv = document.getElementById('batchVerificationResult');
+  
+  btn.classList.add('loading');
+  btn.textContent = 'Verifying...';
+  
+  try {
+    const response = await fetch('/api/audit/batch-verify', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'}
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      resultDiv.innerHTML = `<div class="check-result check-pass">
+        <strong>✅ BATCH VERIFICATION COMPLETE</strong><br>
+        Total Votes: ${data.total_votes}<br>
+        Verified Votes: ${data.verified_votes}<br>
+        Issues Found: ${data.issues_found}<br>
+        <small>${data.message}</small>
+      </div>`;
+      addLog(`Batch verification: ${data.message}`, 'success');
+    }
+  } catch (error) {
+    resultDiv.innerHTML = `<div class="check-result check-fail">Error: ${error.message}</div>`;
+    addLog(`Batch verification failed: ${error.message}`, 'error');
+  } finally {
+    btn.classList.remove('loading');
+    btn.textContent = 'Batch Verify All Votes';
+  }
+}
+
+// Security Scan
+async function runSecurityScan() {
+  const btn = document.getElementById('securityScanBtn');
+  const resultDiv = document.getElementById('securityScanResult');
+  
+  btn.classList.add('loading');
+  btn.textContent = 'Scanning...';
+  
+  try {
+    const response = await fetch('/api/audit/security-scan', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'}
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      let checksHtml = '';
+      data.checks.forEach(check => {
+        const statusClass = check.status === 'pass' ? 'check-pass' : 
+                           check.status === 'warning' ? 'check-warning' : 'check-fail';
+        checksHtml += `<div class="check-result ${statusClass}">
+          <strong>${check.status.toUpperCase()}</strong>: ${check.name} - ${check.details}
+        </div>`;
+      });
+      
+      resultDiv.innerHTML = `
+        <div class="check-result check-pass">
+          <strong>SECURITY SCAN SUMMARY</strong><br>
+          Total Checks: ${data.summary.total_checks} | 
+          Passed: ${data.summary.passed} | 
+          Warnings: ${data.summary.warnings} | 
+          Failed: ${data.summary.failed}
+        </div>
+        ${checksHtml}
+      `;
+      addLog(`Security scan completed: ${data.summary.passed}/${data.summary.total_checks} checks passed`, 'success');
+    }
+  } catch (error) {
+    resultDiv.innerHTML = `<div class="check-result check-fail">Error: ${error.message}</div>`;
+    addLog(`Security scan failed: ${error.message}`, 'error');
+  } finally {
+    btn.classList.remove('loading');
+    btn.textContent = 'Run Security Scan';
+  }
+}
+
+// Compliance Check
+async function runComplianceCheck() {
+  const btn = document.getElementById('complianceBtn');
+  const resultDiv = document.getElementById('complianceResult');
+  
+  btn.classList.add('loading');
+  btn.textContent = 'Checking...';
+  
+  try {
+    const response = await fetch('/api/audit/compliance-check', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'}
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      let checksHtml = '';
+      data.checks.forEach(check => {
+        const statusClass = check.status === 'compliant' ? 'check-pass' : 'check-fail';
+        checksHtml += `<div class="check-result ${statusClass}">
+          <strong>${check.status.toUpperCase()}</strong>: ${check.requirement} - ${check.evidence}
+        </div>`;
+      });
+      
+      resultDiv.innerHTML = `
+        <div class="check-result ${data.compliant ? 'check-pass' : 'check-fail'}">
+          <strong>COMPLIANCE STATUS: ${data.compliant ? 'FULLY COMPLIANT' : 'NON-COMPLIANT'}</strong>
+        </div>
+        ${checksHtml}
+      `;
+      addLog(`Compliance check: ${data.compliant ? 'All requirements met' : 'Non-compliant items found'}`, 
+             data.compliant ? 'success' : 'warning');
+    }
+  } catch (error) {
+    resultDiv.innerHTML = `<div class="check-result check-fail">Error: ${error.message}</div>`;
+    addLog(`Compliance check failed: ${error.message}`, 'error');
+  } finally {
+    btn.classList.remove('loading');
+    btn.textContent = 'Run Compliance Check';
+  }
+}
+
+// Data Export
+async function exportData(type) {
+  const resultDiv = document.getElementById('exportResult');
+  
+  try {
+    const response = await fetch('/api/audit/export-data', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({type: type})
+    });
+    
+    if (response.ok) {
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `export_${type}_${Date.now()}.${type === 'full' ? 'json' : 'csv'}`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      
+      resultDiv.innerHTML = `<div class="check-result check-pass">Export completed successfully!</div>`;
+      addLog(`Data exported: ${type}`, 'success');
+    } else {
+      throw new Error('Export failed');
+    }
+  } catch (error) {
+    resultDiv.innerHTML = `<div class="check-result check-fail">Export failed: ${error.message}</div>`;
+    addLog(`Export failed: ${error.message}`, 'error');
+  }
+}
+
+// Utility functions
+function addLog(message, type = 'info') {
+  const log = document.getElementById('integrity-log');
+  const entry = document.createElement('div');
+  entry.className = 'log-entry';
+  entry.innerHTML = `<span class="timestamp">[${new Date().toLocaleTimeString()}]</span> <span class="log-${type}">${message}</span>`;
+  log.appendChild(entry);
+  log.scrollTop = log.scrollHeight;
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+  addLog('Auditor dashboard initialized', 'success');
+  // Load voter list when page loads
+  loadVoterList();
+});
+// Load Voter List
+async function loadVoterList() {
+  const btn = document.getElementById('refreshVotersBtn');
+  const voterList = document.getElementById('voterList');
+  
+  if (btn) {
+    btn.classList.add('loading');
+    btn.textContent = 'Loading...';
+  }
+  
+  voterList.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 20px; color: #aaa;">Loading voter data...</td></tr>';
+  
+  try {
+    const response = await fetch('/api/audit/voter-list', {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest'
+      }
+    });
+    
+    // Check if response is JSON
+    const contentType = response.headers.get('content-type');
+    if (!contentType || !contentType.includes('application/json')) {
+      throw new Error('Server returned HTML instead of JSON. Check authentication.');
+    }
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      if (data.voters.length === 0) {
+        voterList.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 20px; color: #aaa;">No voters found in database.</td></tr>';
+        return;
+      }
+      
+      let html = '';
+      data.voters.forEach(voter => {
+        const statusColor = voter.has_voted ? '#00ffcc' : '#ffaa00';
+        const statusText = voter.has_voted ? 'Voted' : 'Not Voted';
+        const voteHashDisplay = voter.vote_hash && voter.vote_hash !== 'Not voted yet' 
+          ? voter.vote_hash.substring(0, 16) + '...' 
+          : voter.vote_hash;
+        
+        html += `
+  <tr style="border-bottom: 1px solid #3a3a6a; background: #FEFFED;">
+    <td style="padding: 8px; color: #000000;">
+      <strong>${voter.name}</strong>
+    </td>
+            <td style="padding: 8px;">
+              <code style="color: #000000;">${voter.pseudonym}</code>
+            </td>
+            <td style="padding: 8px;">
+              <code style="color: ${voter.has_voted ? '#000000' : '#000000'}; font-size: 11px; cursor: pointer;" 
+                    onclick="copyToClipboard('${voter.vote_hash}')"
+                    title="Click to copy full hash">
+                ${voteHashDisplay}
+              </code>
+              <br>
+              <small style="color: ${statusColor};">${statusText}</small>
+            </td>
+            <td style="padding: 8px;">
+              ${voter.has_voted ? 
+                `<button class="btn btn-primary" style="padding: 4px 8px; font-size: 11px;" 
+                         onclick="verifyVoterHash('${voter.vote_hash}', '${voter.name}')">
+                   Verify
+                 </button>` : 
+                '<span style="color: #ffaa00;">Not Voted</span>'
+              }
+            </td>
+          </tr>
+        `;
+      });
+      
+      voterList.innerHTML = html;
+      addLog(`Loaded ${data.total_voters} voters, ${data.voted_count} have voted`, 'success');
+      
+    } else {
+      throw new Error(data.message || 'Failed to load voter list');
+    }
+  } catch (error) {
+    voterList.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 20px; color: #ff4444;">Error: ${error.message}</td></tr>`;
+    addLog(`Failed to load voter list: ${error.message}`, 'error');
+  } finally {
+    if (btn) {
+      btn.classList.remove('loading');
+      btn.textContent = 'Refresh Voter List';
+    }
+  }
+}
+
+// Copy hash to clipboard and input field
+function copyToClipboard(hash) {
+  if (hash === 'Not voted yet') return;
+  
+  navigator.clipboard.writeText(hash).then(() => {
+    // Also populate the input field
+    document.getElementById('voteHashInput').value = hash;
+    
+    // Show temporary notification
+    const originalText = event.target.textContent;
+    event.target.textContent = 'Copied!';
+    event.target.style.color = '#00ffcc';
+    
+    setTimeout(() => {
+      event.target.textContent = originalText;
+      event.target.style.color = '#00ffcc';
+    }, 1000);
+    
+    addLog(`Copied vote hash: ${hash.substring(0, 16)}...`, 'success');
+  }).catch(err => {
+    addLog('Failed to copy hash: ' + err, 'error');
+  });
+}
+
+// Verify a specific voter's hash
+function verifyVoterHash(hash, voterName) {
+  if (hash === 'Not voted yet') return;
+  
+  // Populate the input field
+  document.getElementById('voteHashInput').value = hash;
+  
+  // Show which voter we're verifying
+  const resultDiv = document.getElementById('voteVerificationResult');
+  resultDiv.innerHTML = `<div class="check-result check-pass" style="margin-bottom: 10px;">
+    <strong>Verifying vote for:</strong> ${voterName}
+    <br><small>Hash: ${hash.substring(0, 24)}...</small>
+  </div>`;
+  
+  // Auto-scroll to input field
+  document.getElementById('voteHashInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  
+  addLog(`Preparing to verify vote for: ${voterName}`, 'info');
+}
+ 
+</script>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Cast Vote</h2>
+  {% if voter %}
+    <p class="muted">Logged in: <strong>{{ voter.name }}</strong> ({{ voter.pseudonym }})</p>
+  {% endif %}
+
+  {% if not voter.has_voted %}
+  <form method="post" class="form">
+    <label>Candidate
+      <select name="candidate">
+        <option>Alice — Reform Party</option>
+        <option>Bob — Unity Party</option>
+        <option>Charlie — Green Alliance</option>
+      </select>
+    </label>
+    <button class="button" type="submit">Cast Encrypted Ballot</button>
+  </form>
+  {% endif %}
+
+  {% if receipt %}
+  <div class="card muted" style="margin-top:1rem; position: relative;">
+    <p><strong>Your vote receipt:</strong></p>
+    <pre id="receiptText" style="white-space: pre-wrap;">{{ receipt }}</pre>
+    <button 
+      type="button" 
+      onclick="copyReceipt()" 
+      style="
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+      ">
+      Copy
+    </button>
+    <p>Save this receipt. Use the Verify page to confirm inclusion.</p>
+  </div>
+  {% endif %}
+</section>
+
+<script>
+function copyReceipt() {
+  const text = document.getElementById("receiptText").innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    alert("Receipt copied to clipboard!");
+  }).catch(err => {
+    console.error("Failed to copy:", err);
+  });
+}
+</script>
+{% endblock %}

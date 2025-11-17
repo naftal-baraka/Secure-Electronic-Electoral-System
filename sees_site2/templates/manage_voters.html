@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+    {% include "_admin_nav.html" %}
+    <style>
+  /* Hide only the navigation buttons in the header */
+  .site-header .nav {
+    display: none;
+  }
+  
+  /* Optional: Adjust the header layout to look better without nav */
+  .header-inner {
+    justify-content: flex-start;
+  }
+</style>
+    <h2>Voter Management</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Pseudonym</th>
+            <th>Status</th>
+        </tr>
+        {% for v in voters %}
+        <tr>
+            <td>{{ v.id }}</td>
+            <td>{{ v.name }}</td>
+            <td>{{ v.pseudonym }}</td>
+            <td>{{ "Voted" if v.has_voted else "Not Voted" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

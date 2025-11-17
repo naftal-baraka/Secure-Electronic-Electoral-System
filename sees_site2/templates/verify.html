@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Verify Vote</h2>
+  <form method="post" class="form">
+
+    <label>Paste receipt (commitment:nonce or commitment)</label>
+
+    <!-- Pasteable Box -->
+    <div style="position: relative; margin-bottom: 1rem;">
+      <textarea id="receiptBox" name="receipt" rows="3" style="width: 100%; padding-right: 70px;"></textarea>
+      <button 
+        type="button" 
+        onclick="pasteReceipt()" 
+        style="
+          position: absolute;
+          top: 5px;
+          right: 5px;
+          height: 30px;
+          background: #03052B;
+          color: white;
+          border: none;
+          border-radius: 4px;
+          cursor: pointer;
+          font-size: 14px;
+          padding: 0 10px;
+        ">
+        Paste
+      </button>
+    </div>
+
+    <button class="button" type="submit">Verify Inclusion</button>
+  </form>
+
+  {% if result is not none %}
+  <div class="verify {{ 'ok' if ok else 'bad' }}">{{ result }}</div>
+  {% endif %}
+</section>
+
+<script>
+async function pasteReceipt() {
+  try {
+    const text = await navigator.clipboard.readText();
+    document.getElementById("receiptBox").value = text;
+  } catch (err) {
+    alert("Failed to paste from clipboard. Please allow clipboard permissions.");
+    console.error(err);
+  }
+}
+</script>
+{% endblock %}

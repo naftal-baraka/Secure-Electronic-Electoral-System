@@ -1,0 +1,41 @@
+
+:root { --bg:#03052B; --card:#C2CFFE; --text:#111; --muted:#666; --border:#e5e7eb; }
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+.container{max-width:1000px;margin:0 auto;padding:1rem word-wrap: break-word;overflow-wrap:anywhere;}
+
+.site-header{background:#010415;color:#e6f1ff}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.brand a{color:#e6f1ff;text-decoration:none}
+.nav a{color:#e6f1ff;margin-left:1rem;text-decoration:none}
+.nav .divider{margin:0 .5rem;border-left:1px solid #335;display:inline-block;height:18px;vertical-align:middle}
+.site-footer{border-top:1px solid var(--border);padding:1rem 0;margin-top:2rem;background:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;box-shadow:0 6px 18px rgba(17,24,39,.06);margin-top:1rem}
+.form label{display:block;margin:.6rem 0 .2rem 0}
+.form input,.form select,.form textarea{width:100%;padding:.6rem;border:1px solid var(--border);border-radius:8px}
+.button{display:inline-block;padding:.6rem 1rem;border-radius:10px;border:1px solid var(--border);background:#0b1720;color:#e6f1ff;text-decoration:none;margin:.3rem 0}
+.button.secondary{background:#fff;color:#0b1720}
+.button:hover{opacity:.95}
+.small{font-size:.9rem}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.6rem;margin-top:.6rem}
+.flash{margin:1rem 0}
+.flash-item{padding:.6rem;border-radius:8px;margin:.4rem 0}
+.flash-item.info{background:#e8f1ff;border:1px solid #c9dbff}
+.flash-item.success{background:#e7fff1;border:1px solid #bff0d3}
+.flash-item.error{background:#ffecec;border:1px solid #ffc9c9}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.block{border:1px solid var(--border);border-radius:10px;padding:.6rem;background:#fff}
+.audit.ok{color:green}.audit.bad{color:#b12}
+.verify.ok{color:green}.verify.bad{color:#b12}
+pre{background:#0b1720;color:#e6f1ff;padding:.6rem;border-radius:8px;overflow:auto}
+.table{width:100%;border-collapse:collapse;margin:.5rem 0}
+.table th,.table td{border:1px solid var(--border);padding:.4rem .6rem;text-align:left}
+.flex-between{display:flex;align-items:center;justify-content:space-between}
+footer {
+     background-color: #03052B;
+      text-align: center;
+      padding: 1rem 1;
+      position: relative; 
+      bottom: 0px; 
+      top: 150px;
+    }

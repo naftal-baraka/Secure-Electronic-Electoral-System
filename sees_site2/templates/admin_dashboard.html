@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  /* Hide only the navigation buttons in the header */
+  .site-header .nav {
+    display: none;
+  }
+  
+  /* Optional: Adjust the header layout to look better without nav */
+  .header-inner {
+    justify-content: flex-start;
+  }
+   p, span, li {
+        color: #f5f5f5;  
+    }
+    
+</style>
+
+    {% include "_admin_nav.html" %}
+    <h1>WELCOME</h1>
+    <h2>{{ admin.username }}</h2>
+    <p>This is the admin dashboard. Use the buttons above to manage the election.</p>
+{% endblock %}
